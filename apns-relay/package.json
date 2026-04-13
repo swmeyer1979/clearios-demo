@@ -1,0 +1,27 @@
+{
+  "name": "clearios-demo-apns-relay",
+  "version": "0.1.0",
+  "description": "APNs push relay for the clearios-demo iOS AI companion.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "dev": "tsx watch src/relay.ts",
+    "start": "node dist/relay.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "optionalDependencies": {
+    "@parse/node-apn": "^6.4.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "license": "MIT"
+}

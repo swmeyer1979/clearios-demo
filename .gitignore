@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+.build/
+*.xcworkspace
+*.xcodeproj
+.swiftpm/
+Package.resolved
+.DS_Store
+.env
+.env.local
+*.log
+coverage/
