@@ -9,7 +9,7 @@ pure-function modules deployable on every git push, no App Store review required
 ## Architecture
 
 ```mermaid
-flowchart-LR
+flowchart LR
     iOS["iOS App<br/>SwiftUI + Observation"]
     Bridge["Bridge<br/>Node.js + behaviors"]
     LLM["LLM<br/>Anthropic Claude"]
