@@ -96,6 +96,10 @@ clearios-demo/
 └── README.md
 ```
 
+## Security note
+
+This is a **demo/reference skeleton, not a hardened service.** Both the bridge and the APNs relay run without authentication on their HTTP endpoints — adding auth is out of scope for the architectural reference. Both services therefore bind to `127.0.0.1` by default (in source and in `docker-compose.yml`) so nothing is reachable from outside the host. If you want to run either service on a shared network, front it with your own auth layer (mTLS, shared-secret header, reverse proxy with API key, etc.) and change `HOST` explicitly. **Do not expose `/message` or `/push` to the public internet.**
+
 ## Quick start
 
 ### Bridge

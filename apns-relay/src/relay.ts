@@ -80,7 +80,12 @@ app.post("/push", async (req: Request, res: Response) => {
   }
 });
 
+// Demo-only: bind to loopback by default. The /push endpoint has no auth
+// and will trigger real APNs sends when APNS_ENABLED=true — never expose it.
 const port = Number(process.env.PORT ?? 8788);
-app.listen(port, () => {
-  console.log(`[apns-relay] listening on :${port} (apnsEnabled=${apnsEnabled})`);
+const host = process.env.HOST ?? "127.0.0.1";
+app.listen(port, host, () => {
+  console.log(
+    `[apns-relay] listening on ${host}:${port} (apnsEnabled=${apnsEnabled})`,
+  );
 });

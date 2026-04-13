@@ -1,10 +1,14 @@
+# Demo-only compose file. Both services bind to 127.0.0.1 so nothing is
+# reachable from outside the host. Do NOT expose these ports to the public
+# internet — the endpoints have no authentication by design.
 services:
   bridge:
     build: ./bridge
     ports:
-      - "8787:8787"
+      - "127.0.0.1:8787:8787"
     environment:
       - PORT=8787
+      - HOST=127.0.0.1
       - APNS_RELAY_URL=http://apns-relay:8788
       # - ANTHROPIC_API_KEY=sk-ant-...
     depends_on:
@@ -13,7 +17,8 @@ services:
   apns-relay:
     build: ./apns-relay
     ports:
-      - "8788:8788"
+      - "127.0.0.1:8788:8788"
     environment:
       - PORT=8788
+      - HOST=127.0.0.1
       - APNS_ENABLED=false

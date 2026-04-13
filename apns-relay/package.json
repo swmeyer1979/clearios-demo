@@ -12,7 +12,7 @@
     "start": "node dist/relay.js"
   },
   "dependencies": {
-    "express": "^4.19.2"
+    "express": "^4.21.0"
   },
   "optionalDependencies": {
     "@parse/node-apn": "^6.4.0"

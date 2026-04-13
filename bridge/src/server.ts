@@ -25,7 +25,11 @@ app.post("/message", async (req: Request, res: Response) => {
   }
 });
 
+// Demo-only: bind to loopback by default so the bridge is never reachable
+// from outside the host. Set HOST=0.0.0.0 explicitly only in a trusted
+// network segment with its own auth layer in front.
 const port = Number(process.env.PORT ?? 8787);
-app.listen(port, () => {
-  console.log(`[bridge] listening on :${port}`);
+const host = process.env.HOST ?? "127.0.0.1";
+app.listen(port, host, () => {
+  console.log(`[bridge] listening on ${host}:${port}`);
 });
